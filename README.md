@@ -24,11 +24,12 @@ tlmgr init-usertree
 tlmgr --usermode install endnotes
 ```
 
-This worked on containers, but on cloud there is a mismatch between Texlive (2023) and the CTAN version (2026). This might be necessary now:
+This worked on containers, but on cloud there has the 2023 version of pdftex:
+```
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdftex)
+```
 
 ```
-tug
-
 tlmgr --usermode \
   --repository https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final \
   install endnotes
