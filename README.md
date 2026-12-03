@@ -1,6 +1,6 @@
 # Part 0 - Using R on the Network
 
-NEFSC has moved away from the containers setup. If you want to read about it, brows the repository at this point 97737b0919a03de4aee223e82851acc502403e1f
+NEFSC has moved away from the containers setup. If you want to read about it, brows the repository at this point [97737b09](https://github.com/NEFSC/READ-SSB-Lee-Ronthenetwork/commit/97737b0919a03de4aee223e82851acc502403e1f)
 
 # Part 1 - Using R on the Cloud
 
