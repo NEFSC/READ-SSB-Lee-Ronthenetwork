@@ -1,11 +1,13 @@
-# Part 1 - Using R on the Network
+# Part 0 - Using R on the Network
 
-NEFSC has moved to a container setup.  Open a ticket using the helpdesk and IT will setup a container. 
-1. Containers sometimes need to be restarted or updated. The files in the root directory will not persist, so save your results somewhere else
-2. Persistent startup scripts can be handled on request. Put your [.Rprofile](https://github.com/NEFSC/READ-SSB-Lee-project-template/blob/main/R_code/project_logistics/.Rprofile_sample) into your root directory on ``NEFSCFILE.``  Ask to have it copied into the root of your container every time the container is re-started or reconfigured.  Be mindful of the leading period in ``.Rprofile''.
-3. You will have access to an Rstudio development environment. If you so desire, you can execute scripts or unix commands from the ``Terminal`` tab. 
+NEFSC has moved away from the containers setup. If you want to read about it, brows the repository at this point 97737b0919a03de4aee223e82851acc502403e1f
 
-NEFSC will move all computing to the cloud in late 2026.  As of October, you can access your cloud resources, including Rstudio through the [cloud portal](https://gcptest.nefsc.info/).
+# Part 1 - Using R on the Cloud
+
+1. Currently the only "persistent" option for your [.Rprofile](https://github.com/NEFSC/READ-SSB-Lee-project-template/blob/main/R_code/project_logistics/.Rprofile_sample)  your working directory (see it with ``getwd()``)
+
+2. You will have access to an Rstudio development environment. If you so desire, you can execute scripts or unix commands from the ``Terminal`` tab. 
+
 
 # Part 2 - Rendering Rmarkdown
 
@@ -22,7 +24,19 @@ tlmgr init-usertree
 tlmgr --usermode install endnotes
 ```
 
-Unfortunately, you can't automatically install LaTeX when needed, so you'll have to install by hand other packages that you need, which might include things like xltabular, algorithms,  and subfigure. Generally the missing file is the name of the latex package.   
+This worked on containers, but on cloud there is a mismatch between Texlive (2023) and the CTAN version (2026). This might be necessary now:
+
+```
+tug
+
+tlmgr --usermode \
+  --repository https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final \
+  install endnotes
+```
+Each finished TeX Live year is archived as a tlnet-final directory on the historic mirrors. Karl Berry gave the TU Chemnitz historic mirror for this purpose, noting that you have to include the trailing /tlnet-final because the directory is not named "tlnet". 
+
+
+
 
 # Part 3 - Other tips
 
