@@ -9,35 +9,7 @@ NEFSC has moved away from the containers setup. If you want to read about it, br
 2. You will have access to an Rstudio development environment. If you so desire, you can execute scripts or unix commands from the ``Terminal`` tab. 
 
 
-# Part 2 - Rendering Rmarkdown
-
-You might have trouble rendering Rmarkdown files to .pdf on the network due to missing LaTeX packages:
-```
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
-restricted \write18 enabled.
-entering extended mode! LaTeX Error: File `endnotes.sty' not found.
-```
-
-The solution is to do this in Terminal:  
-```
-tlmgr init-usertree
-tlmgr --usermode install endnotes
-```
-
-This worked on containers, but on cloud there has the 2023 version of pdftex:
-```
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdftex)
-```
-
-```
-tlmgr --usermode \
-  --repository https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final \
-  install endnotes
-```
-Each finished TeX Live year is archived as a tlnet-final directory on the historic mirrors. Karl Berry gave the TU Chemnitz historic mirror for this purpose, noting that you have to include the trailing /tlnet-final because the directory is not named "tlnet". 
-
-
-# Part 3 Github
+# Part 2 Github
 
 For info on the github and containers, browse [e13db3](https://github.com/NEFSC/READ-SSB-LEE-On-the-servers/tree/e13db394775c439fe03c14d2809bb90b5911471e)
 
@@ -88,6 +60,37 @@ to the end of your .Renviron file.
 Sys.setenv(GITHUB_PAT = "<YOUR_PAT_HERE>")
 ```
 To your .Rprofile.  One of these will work, but we're not exactly sure which.
+
+
+
+# Part 3 - Rendering Rmarkdown
+
+You might have trouble rendering Rmarkdown files to .pdf on the network due to missing LaTeX packages:
+```
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+restricted \write18 enabled.
+entering extended mode! LaTeX Error: File `endnotes.sty' not found.
+```
+
+The solution is to do this in Terminal:  
+```
+tlmgr init-usertree
+tlmgr --usermode install endnotes
+```
+
+This worked on containers, but on cloud there has the 2023 version of pdftex:
+```
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdftex)
+```
+
+This might work:
+```
+tlmgr --usermode \
+  --repository https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/2023/tlnet-final \
+  install endnotes
+```
+Each finished TeX Live year is archived as a tlnet-final directory on the historic mirrors. Karl Berry gave the TU Chemnitz historic mirror for this purpose, noting that you have to include the trailing /tlnet-final because the directory is not named "tlnet". 
+
 
 # Part 4 - Other tips
 
