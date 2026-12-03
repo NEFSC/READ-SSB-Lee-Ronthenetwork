@@ -37,9 +37,59 @@ tlmgr --usermode \
 Each finished TeX Live year is archived as a tlnet-final directory on the historic mirrors. Karl Berry gave the TU Chemnitz historic mirror for this purpose, noting that you have to include the trailing /tlnet-final because the directory is not named "tlnet". 
 
 
+# Part 3 Github
+
+For info on the github and containers, browse [e13db3](https://github.com/NEFSC/READ-SSB-LEE-On-the-servers/tree/e13db394775c439fe03c14d2809bb90b5911471e)
+
+This works for connecting over https. I have no idea what to do if you want to connect over ssh.
+
+## Make a personal access token
+
+These instructions are functional as of on Dec 03, 2026 and works on the Rstudio on cloud.
+
+1. Sign into your github account.  In the top right, click the down arrow next to your profile pic and go down to settings.
+2. On the left hand side, select developer settings.
+3. Click Personal Access Tokens and generate a new classic token.  Change the expiration to "30 Days". Give it all the permissions. Or some. I don't know.
+4. Copy and Paste the that token somewhere safe, like KeePass.  Don't lose it. 
+5. Use the "Configure SSO" dropdown to authorize it for your organization.
 
 
-# Part 3 - Other tips
+Note: If you have already created a repo you would like to access, you will need to use the corresponding token to gain access to your repo not a new one. 
+
+## Storing the personal access token on the servers
+We need to store the personal access token on the servers. This is a great mystery. A great mystery indeed.
+
+Open a terminal inside Rstudio and set you user.name and user.email
+```
+git config --global user.name your_github_user_name
+git config --global user.email your_email@noaa.gov
+git config --global credential.helper store
+git config --list
+```
+
+In Rstudio's console type:
+```
+gitcreds::gitcreds_set()
+``` 
+and paste in your token. I'm not sure if this persists if you "start fresh" from the Rstudio Gateway tile. My guess is not.
+
+
+
+I have not tried these yet:
+
+1. Try adding adding 
+```
+GITHUB_PAT=<your_pat_here>
+```
+to the end of your .Renviron file.
+
+2.  Try adding :
+```
+Sys.setenv(GITHUB_PAT = "<YOUR_PAT_HERE>")
+```
+To your .Rprofile.  One of these will work, but we're not exactly sure which.
+
+# Part 4 - Other tips
 
 ## Terminal (Command line) access
 
