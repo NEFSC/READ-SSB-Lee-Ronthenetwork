@@ -145,7 +145,7 @@ For Rscripts that take along time to run, you should either run them from the co
 ```
 Rscript my_fancy_rcode.R
 ```
-Or put them into a batch file and execute a [batch file](batch_RF_run).  
+Or put them into a batch file and execute a [batch file](batch_RF_run.sh).  
 
 
     
